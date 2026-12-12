@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counting binary expansions in a real base"
+  description: >-
+    Fix 1 < b < 2. Let μ be the law of the independent fair binary sum with
+    weights b⁻¹, b⁻², …, and h the Lebesgue density of its absolutely continuous
+    part. For a word w of length n let R_w(x) = bⁿ(x − S_w), where S_w
+    is the corresponding partial sum. At Lebesgue almost
+    every x, simultaneously on every bounded closed interval J, (b/2)ⁿ times
+    the number of words with R_w(x) in J converges to h(x) times the length
+    of J. In particular this proves Kempton's Conjecture 1. When μ is
+    absolutely continuous, for Lebesgue almost every x in I = [0,1/(b−1)],
+    the remainders in I with equal weight per admissible word converge to
+    the uniform law, uniformly over closed subintervals.
+  authors: ["Rahil Banthia"]
+  responsible_maintainers: ["Rahil Banthia"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.DS", "math.CA"]
+  msc2020: ["11K16", "28A80", "42A85"]
+
+sources:
+  - title: "Counting binary expansions in a real base"
+    type: "original-proof"
+    relationship: "other"
+    location: "paper/counting.pdf"
+    note: >-
+      The accompanying proof and Lean development present the all-base
+      local limit and uniform discrepancy theorems together. The proof
+      removes one digit at a time and periodizes a positive factor.
+  - title: "Counting β-expansions and the absolute continuity of Bernoulli convolutions"
+    authors: ["Tom Kempton"]
+    type: "paper"
+    id: "arXiv:1203.5698"
+    location: "https://arxiv.org/pdf/1203.5698#page=11"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Conjecture 1 is the source question for the normalized prefix limit.
+      A binary expansion here starts at position one.
+  - title: "Sets of β-expansions and the Hausdorff measure of slices through fractals"
+    authors: ["Tom Kempton"]
+    type: "paper"
+    id: "doi:10.4171/JEMS/591"
+    location: "https://ems.press/content/serial-article-files/32101?nt=1#page=14"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Page 340 conjectures equidistribution whenever the law is absolutely
+      continuous. The paper credits the singular case of the counting limit
+      to Silva on page 338, proves almost-every-parameter results below
+      the square root of two and records progress announced by Bandt.
+
+related_formalizations:
+  - id: "https://github.com/anotb/bernoulli-two-thirds/tree/713e5bd60f87fec9d14571b6fe0e37506e6054e5"
+    relationship: "adapts"
+    note: >-
+      The binary coding, characteristic-function uniqueness argument and
+      one-step cosine identity generalize parts of the author's earlier
+      Lean development at ratio 2/3. This repository contains the adapted
+      code and has no dependency on the earlier result or its certificate.
+
+status:
+  scope: >-
+    All real bases strictly between one and two. The set of exceptional
+    centers may depend on the base. Words are counted with multiplicity.
+    Absolute continuity is an assumption only in the discrepancy theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Mathematical derivation, source and literature checks, Lean 4
+        development with Mathlib and separate model reviews of the proof
+        and its correspondence with the published questions.
+      prompting_notes: >-
+        Investigate explicit Bernoulli convolutions and their relationship
+        to counting binary expansions. Seek a general argument and verify
+        the full assertion in Lean.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "Local CPU for Lean. Model inference via API."
+  spend_usd: "not tracked"
+  notes: >-
+    Rahil Banthia directed the research and requested formal verification.
+    OpenAI Codex developed the proof, wrote the Lean files and drafted
+    the accompanying mathematical note.
+
+fidelity:
+  divergences: >-
+    The series law is specified by its equivalent fixed-point equation,
+    with existence and uniqueness proved. The formal local limit uses
+    closed intervals. Singletons have limit zero, so endpoint conventions
+    do not affect the conclusion. The formal discrepancy statement gives
+    convergence uniformly over closed subintervals, which implies the
+    conjectured weak convergence.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (separate GPT-6.3 Astra runs)"]
+  notes: >-
+    A separate model run audited the periodization argument and the
+    counting definitions against the source conjectures. There has been
+    no external human review.
+
+alignment:
+  namespace: "Kempton"
+  statements:
+    - source: "Section 1, description of the law"
+      lean: "Kempton.binary_law"
+      module: "Solution"
+      status: "proved"
+      note: "The invariant probability exists and is unique."
+    - source: "Theorem 1, equation (1)"
+      lean: "Kempton.interval_counts"
+      module: "Solution"
+      status: "proved"
+      note: "Both endpoints are quantified after the almost-everywhere assertion."
+    - source: "Theorem 1, full interval"
+      lean: "Kempton.prefix_limit"
+      module: "Solution"
+      status: "proved"
+      note: "The expansion test is proved separately as Kempton.extends_iff."
+    - source: "Theorem 2"
+      lean: "Kempton.uniform_remainders"
+      module: "Solution"
+      status: "proved"
+      note: "Equal weight per admissible word, with a uniform bound on interval discrepancy."
+
+acknowledgements: "Lean and Mathlib. AI contributions are described under automation."

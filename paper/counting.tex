@@ -1,0 +1,229 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools}
+\usepackage[margin=1.18in,top=1.02in,bottom=1.03in,headheight=14pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,64,83}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlength\parindent{1.25em}
+\setlength\emergencystretch{1.5em}
+\setlength\abovedisplayskip{8pt plus 3pt minus 3pt}
+\setlength\belowdisplayskip{8pt plus 3pt minus 3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\shorttitle}
+\fancyhead[R]{\small\thepage}
+\renewcommand\headrulewidth{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\disclosure}[1]{\par\smallskip\noindent{\small\textit{AI contribution.} #1\par}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern0.08em:#1}}
+\raggedbottom
+\renewcommand\labelitemi{\(\circ\)}
+
+\newcommand{\shorttitle}{Counting binary expansions in a real base}
+\newcommand{\dd}{\,d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\law}{\mathcal L}
+\newcommand{\bb}{\beta}
+\hypersetup{pdftitle={Counting binary expansions in a real base},pdfauthor={Rahil Banthia}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Counting binary expansions in a real base\par}
+\vspace{10pt}
+{\large Rahil Banthia}\\[3pt]
+{\small 12 December 2026}
+\end{center}
+\begin{abstract}
+For every $1<\beta<2$ we prove a local limit theorem for finite binary sums at the scale $\beta^{-n}$. For Lebesgue almost every point, the normalized number of prefixes of its expansions converges to the density of the absolutely continuous part of the Bernoulli convolution. If the law is absolutely continuous, the remainders of these prefixes become uniformly distributed. This answers two questions of Kempton. The proof removes one digit of smoothing at a time. A periodic function arises at each step, and averaging over the last digits eliminates its nonconstant Fourier coefficients.
+\end{abstract}
+
+\section{Prefixes and remainders}
+
+In base $\beta=3/2$ the number $1$ admits expansions starting with either $0$ or $1$. More generally, fix $1<\beta<2$, put $B=1/(\beta-1)$ and $I=[0,B]$, and consider
+\[
+                x=\sum_{j=1}^\infty \beta^{-j}d_j,\qquad d_j\in\{0,1\}.
+\]
+The maps $S_i(x)=(x+i)/\beta$ for $i=0,1$ send $I$ to two intervals covering $I$. Iterating an inverse branch that stays in $I$ gives an expansion of every $x\in I$. For a word $w=(w_1,\ldots,w_n)$ put
+\[
+      a_w=\sum_{j=1}^n \beta^{-j}w_j,\qquad R_w(x)=\beta^n(x-a_w).
+\]
+The word extends to an expansion of $x$ precisely when $R_w(x)\in I$. For an interval $J$ define
+\[
+         N_n(x,J)=\#\{w\in\{0,1\}^n:R_w(x)\in J\}.
+\]
+Distinct words count separately. For example, in base $\beta=(1+\sqrt5)/2$ the words $100$ and $011$ have the same value, since $\beta^2=\beta+1$.
+
+Let $\nu$ be the law of the series with independent fair binary digits. Equivalently, $\nu$ is the unique probability satisfying $\nu=\tfrac12(S_0)_*\nu+\tfrac12(S_1)_*\nu$. Write $h$ for the density of its absolutely continuous part.
+
+\begin{theorem}\label{t:counts}
+For Lebesgue almost every $x\in\R$, simultaneously for all bounded intervals $J$,
+\begin{equation}\label{e:counts}
+             (\beta/2)^n N_n(x,J)\longrightarrow h(x)|J|.
+\end{equation}
+In particular $(\beta-1)(\beta/2)^n N_n(x,I)\to h(x)$.
+\end{theorem}
+
+\begin{theorem}\label{t:uniform}
+If $\nu$ is absolutely continuous, then for Lebesgue almost every $x\in I$,
+\[
+ \sup_{0\le u\le v\le B}\left|
+ \frac{N_n(x,[u,v])}{N_n(x,I)}-(\beta-1)(v-u)\right|\longrightarrow 0 .
+\]
+\end{theorem}
+
+\medskip
+The last assertion of Theorem~\ref{t:counts} is Conjecture~1 in \cite{K1}. Kempton \cite[p.~338]{K2} credits the singular case to J.\,C.\,S.\ da Costa Silva and proves the counting limit for almost every $\beta\in(1,\sqrt2)$ in Proposition~5.1. Theorem~\ref{t:uniform} gives the conclusion conjectured just after \cite[Theorem~5.3]{K2}, where a footnote records an announcement of progress by Bandt. In both theorems $\beta$ is fixed before the null set is chosen.
+
+\newpage
+\section{A periodic limit after removing one digit}
+
+Let $X$ have law $\nu$. Fix $x$ at which the distribution function $F$ of $\nu$ is differentiable with derivative $c=h(x)$. This holds almost everywhere. In the singular case restrict to points where $c=0$. For an integer $k\ge0$ define a measure by
+\[
+  L_{n,k}(J)=(\beta/2)^n\sum_{|w|=n}
+                    \Pr\{R_w(x)-\beta^{-k} X\in J\}.
+\]
+For $k=0$, restoring the infinite tail gives
+\begin{equation}\label{e:base}
+    L_{n,0}(J)=\beta^n\nu(x-\beta^{-n}J)\longrightarrow c|J|
+\end{equation}
+for every fixed bounded interval. Endpoint choices do not affect this identity or its limit. Indeed $\nu$ has no atoms. A largest atom would give two inverse images of the same mass. Repeatedly applying an inverse branch that does not fix the atom would produce infinitely many such atoms.
+
+Fix $k\ge1$ and write $a=\beta^{-k}$. Conditioning on the first bit of $X$ gives
+\begin{equation}\label{e:onebit}
+       L_{n,k}(J)+L_{n,k}(J+a)=2L_{n,k-1}(J).
+\end{equation}
+If $c=0$, positivity gives $L_{n,k}(J)\to0$ by induction. For $c>0$, suppose the desired limit holds at $k-1$ for every bounded interval. Fix $J$ and put $f_n(y)=L_{n,k}(J-y)$. For fixed $y,z$, equation~\eqref{e:onebit} gives
+\begin{align*}
+       \limsup_n f_n(y)&\le2c|J|,\\
+       \limsup_n |f_n(y)-f_n(z)|&\le4c|y-z|.
+\end{align*}
+For the second inequality use the two intervals of the symmetric difference. Along any subsequence one can therefore extract a further subsequence with pointwise limit $f$ on $\R$. First extract at rational points, then approximate each real point by rationals using the second bound. The limit is Lipschitz and
+\begin{equation}\label{e:period}
+                f(y)+f(y+a)=2c|J|.
+\end{equation}
+Thus $f$ has period $P=2a$ and average $c|J|$. We show that it is constant.
+
+\section{Averaging over the last digits}
+
+For $s\in\R$ let $A_s g(y)=(g(y)+g(y-s))/2$. The averages commute. In $\beta^n a_w$ the coefficients of the digits, read from the right, are $1,\beta,\beta^2,\ldots$. Thus for every fixed $m$ and $n\ge m$,
+\[
+         f_n=A_1 A_\beta\cdots A_{\beta^{m-1}} g_{n,m},
+\]
+where $g_{n,m}$ is $2^m$ times the contribution from words whose last $m$ digits are zero. It is nonnegative and bounded above by $2^m f_n$. Applying the same bound to the symmetric difference gives
+\[
+           \limsup_n |g_{n,m}(y)-g_{n,m}(z)|
+                     \le 2^{m+2}c|y-z|.
+\]
+Further extraction gives a bounded nonnegative Lipschitz function $g_m$ with $f=A_1\cdots A_{\beta^{m-1}}g_m$.
+
+To give the factor the period of $f$, take a subsequential pointwise limit $G_m$ of
+\[
+                       \frac1N\sum_{j=0}^{N-1}g_m(y+jP).
+\]
+The functions have the same Lipschitz bound and shifting by $P$ changes the average by at most $2\|g_m\|_\infty/N$. Thus $G_m$ is continuous, nonnegative and $P$-periodic. Applying the finite averages to each summand gives $f(y+jP)=f(y)$, so
+\[
+                     f=A_1\cdots A_{\beta^{m-1}} G_m.
+\]
+In particular $G_m$ has average $c|J|$ on a period. Although the original bound on $g_m$ depended on $m$, positivity now bounds \emph{every} Fourier coefficient of $G_m$ by $c|J|$.
+
+For a $P$-periodic function write $\widehat f(l)=P^{-1}\int_0^P f(y)e^{-2\pi ily/P}\dd y$. The multiplier of $A_s$ at frequency $t=l/P$ has modulus $|\cos(\pi s t)|$. Consequently
+\begin{equation}\label{e:bound}
+         |\widehat f(l)|\le c|J|\prod_{j=0}^{m-1}|\cos(\pi\beta^j t)|,
+         \qquad t=\tfrac12 l\beta^k .
+\end{equation}
+It remains to rule out a positive limiting product when $l\ne0$.
+
+\section{The arithmetic step}
+
+Since $c>0$, the absolutely continuous component $\rho$ of $\nu$ is nonzero. It satisfies the same two-branch equation by uniqueness of the Lebesgue decomposition. In fact each invertible affine map sends absolutely continuous measures to absolutely continuous measures and singular measures to singular measures. Write
+\[
+ H(u)=\rho(\R)^{-1}\left|\int e^{2\pi iux}\dd\rho(x)\right|,
+       \qquad w(u)=|\cos(\pi u)|.
+\]
+The function $H$ is continuous at zero with $H(0)=1$, tends to zero at infinity by the Riemann--Lebesgue lemma, and satisfies
+\begin{equation}\label{e:rec}
+                         H(\beta u)=H(u)w(u).
+\end{equation}
+
+\begin{lemma}\label{l:product}
+If $l\in\Z\setminus\{0\}$ and $k\ge0$, the product in \eqref{e:bound} tends to zero as $m\to\infty$.
+\end{lemma}
+\begin{proof}
+Suppose it has a positive limit. Then $w(\beta^j t)\to1$. Write $\beta^j t=z_j+e_j$, where $z_j$ is a nearest integer. It follows that $e_j\to0$.
+
+First, no positive power of $\beta$ is rational. Otherwise let $\beta^s=p/q$ with $s,p,q$ positive integers. Then
+\[
+              q e_{j+s}-p e_j=p z_j-q z_{j+s}
+\]
+is an integer tending to zero. Hence $e_{j+s}=\beta^s e_j$ for all sufficiently large $j$. Since $\beta^s>1$ and $e_j\to0$, the errors vanish from some index $N$ onwards. All $\beta^j t$, $j\ge N$, are now integers. Repeated forward differencing shows that $(\beta-1)^r\beta^N t$ is an integer for every $r\ge0$. These integers are nonzero and tend to zero, a contradiction.
+
+It follows that $2t\beta^j=l\beta^{k+j}$ is never a half-integer modulo one, even for $j<0$. For $k+j=0$ it is integral. For every other exponent a half-integer value would make a positive power of $\beta$ rational. By continuity at zero and iteration of \eqref{e:rec}, $H(2t\beta^j)>0$ for all $j$.
+
+To complete the argument set $W_m(u)=\prod_{j=0}^{m-1} w(\beta^j u)$. For every real $u$,
+\begin{equation}\label{e:double}
+             W_m(u)(1-W_m(2u))\le 4(1-W_m(u)).
+\end{equation}
+Indeed $1-w(2v)\le 4(1-w(v))$ by the double-angle identity. The deficit $1-W_m(2u)$ is at most the sum of the individual deficits. After multiplying by $W_m(u)$, bound the factor in the $j$th term by $W_j(u)$ and telescope.
+
+A positive limiting product at $t$ lets us choose $N$ so large that, with $u=\beta^N t$, we have $W_m(u)>9/10$ for all $m$. By \eqref{e:double}, $W_m(2u)>1/2$. This contradicts $H(\beta^m 2u)=H(2u)W_m(2u)\to0$.
+\end{proof}
+
+\newpage
+\section{Completion of the proof}
+
+By Lemma~\ref{l:product}, every nonconstant Fourier coefficient of $f$ vanishes. Uniqueness of the Fourier series of a continuous periodic function gives $f\equiv c|J|$. Every subsequence has such a further subsequence, so $L_{n,k}(J)\to c|J|$. This completes the induction on $k$.
+
+The perturbation $\beta^{-k}X$ is between zero and $\beta^{-k}B$. Shorten $J$ by $\beta^{-k}(B+1)$ at each end, using the empty set if needed, to get $J^-_k$. Lengthen it by the same amount to get $J^+_k$. Then
+\[
+       L_{n,k}(J_k^-)\le(\beta/2)^n N_n(x,J)\le L_{n,k}(J_k^+).
+\]
+Let $n\to\infty$, then $k\to\infty$. This proves Theorem~\ref{t:counts}, including degenerate intervals.
+
+Suppose now that $\nu$ is absolutely continuous. The set $E=\{x\in I:h(x)>0\}$ has positive length. For each word $w$, write $S_w(y)=a_w+\beta^{-n}y$. Since $\nu(E^c)=0$, the iterated fixed-point equation gives $\nu(S_w^{-1}E^c)=0$. Thus almost every point of $E$ maps to $E$ under $S_w$. In every interval $S_w I$ the proportion of $E$ is therefore at least $|E|/B$. Each $x\in I$ lies in such intervals of arbitrarily small length, so no point of $I$ is a Lebesgue density point of $I\setminus E$. It follows that $h(x)>0$ for almost every $x\in I$.
+
+At these points divide \eqref{e:counts} by its instance at $J=I$. On a finite mesh in $I$ the resulting convergence is uniform for all intervals with endpoints in the mesh. Approximate each closed interval from the inside and outside by mesh intervals, allowing an empty inner approximation. The difference of the two limiting masses is at most four times the mesh size divided by $B$. This proves Theorem~\ref{t:uniform}.\hfill$\square$
+
+\section{Formalization}
+
+The Lean proof uses ultrafilter limits in place of subsequence extraction. It checks the same positivity estimate and the finite product inequality \eqref{e:double}. The following declarations are in the namespace \texttt{Kempton}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Conclusion\\
+\midrule
+\texttt{binary\_law} & Existence and uniqueness of the invariant probability\\
+\texttt{extends\_iff} & Equivalence of the interval test and an infinite tail\\
+\texttt{interval\_counts} & Equation \eqref{e:counts} for all closed intervals at once\\
+\texttt{prefix\_limit} & Normalized prefix count on $I$\\
+\texttt{uniform\_remainders} & Uniform convergence in Theorem~\ref{t:uniform}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\disclosure{Rahil Banthia directed the investigation and requested formal verification. OpenAI Codex (GPT-6.3 Astra) developed the argument, wrote the Lean code and drafted this paper. Separate runs of the model reviewed the proof and its correspondence with the published questions.}
+
+\begin{thebibliography}{9}\small
+\bibitem{K1} T.~Kempton.
+Counting $\beta$-expansions and the absolute continuity of Bernoulli convolutions.
+\emph{Monatsh. Math.} \textbf{171} (2013), 189--203.
+\arxiv{1203.5698}.
+\bibitem{K2} T.~Kempton.
+\href{https://doi.org/10.4171/JEMS/591}{Sets of $\beta$-expansions and the Hausdorff measure of slices through fractals}.
+\emph{J. Eur. Math. Soc.} \textbf{18} (2016), 327--351.
+\end{thebibliography}
+\end{document}
