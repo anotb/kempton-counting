@@ -1,36 +1,42 @@
 # Counting binary expansions in a real base
 
-A single number can have many binary expansions in a noninteger base. Fix a base $1<β<2$ and a point $x$ in the interval $I=[0,1/(β-1)]$. How many length-$n$ words can be continued to an expansion of $x$? Where do their remainders fall?
+In the golden ratio base, the binary words `100` and `011` have the same value. Keep the rest of the digits unchanged and you get two expansions of the same number.
 
-This repository gives a Lean 4 proof of [Kempton’s Conjecture 1](https://arxiv.org/pdf/1203.5698#page=11) and the [equidistribution conjecture following Theorem 5.3](https://ems.press/content/serial-article-files/32101?nt=1#page=14).
+How many different prefixes of length $n$ are possible for one number? Where do their remainders land?
 
-[Four-page proof](paper/counting.pdf) · [Independent statement](Challenge.lean) · [Lean proof](Solution.lean) · [Axiom check](Audit.lean)
+**For every real base $1<\beta<2$, we prove [Kempton’s counting conjecture](https://arxiv.org/pdf/1203.5698#page=11) and the [equidistribution conjecture following Theorem 5.3](https://ems.press/content/serial-article-files/32101?nt=1#page=14).** Both proofs are formalized in Lean 4.
 
-## Results
+[Four-page paper](paper/counting.pdf) · [Theorem statements](Challenge.lean) · [Lean proof](Solution.lean) · [Axiom check](Audit.lean)
 
-For a binary word $w$ of length $n$, its remainder is
+## How many prefixes?
 
-$$
-R_w(x)=β^n\left(x-\sum_{j=1}^n w_j β^{-j}\right).
-$$
-
-Write $N_n(x,J)$ for the number of words with remainder in $J$. A word is admissible precisely when its remainder lies in $I$. Each word gets one vote. In the golden ratio base, for instance, 100 and 011 have the same value and both count.
-
-Let $h$ be the density of the absolutely continuous part of the distribution of a random expansion with independent fair digits. For **each** base, at Lebesgue almost every $x$, simultaneously for all bounded closed intervals $J$,
+Fix the base and write $I=[0,1/(\beta-1)]$. For a binary word $w$ of length $n$, the remainder at $x$ is
 
 $$
-(β/2)^n N_n(x,J)\longrightarrow h(x)|J|.
+R_w(x)=\beta^n\left(x-\sum_{j=1}^n w_j\beta^{-j}\right).
 $$
 
-Taking $J=I$ gives the normalized prefix count in Conjecture 1. The limit is zero almost everywhere for a singular law. If the law is absolutely continuous, the empirical distribution of admissible remainders converges to the uniform probability on $I$, with error tending to zero uniformly over the choice of subinterval.
+You can continue $w$ to an expansion of $x$ exactly when $R_w(x)$ lies in $I$. Write $N_n(x,J)$ for the number of words with remainder in $J$. [Words with the same value count separately](https://ems.press/content/serial-article-files/32101?nt=1#page=13).
 
-The exceptional set of points can depend on the base. The counting theorem requires no classification of which parameters give absolutely continuous laws.
+Let $h$ be the density of the absolutely continuous part of the law of $\sum_{j\ge1}D_j\beta^{-j}$ for independent fair bits $D_j$. For Lebesgue almost every $x$, simultaneously for all bounded closed intervals $J$,
+
+$$
+(\beta/2)^n N_n(x,J)\longrightarrow h(x)|J|.
+$$
+
+Taking $J=I$ gives Kempton’s prefix count. For a singular law the limit is zero almost everywhere.
+
+## Where do the remainders go?
+
+Suppose the random series has a density. Give every admissible word equal weight. For Lebesgue almost every $x$ in $I$, the fraction of remainders in a subinterval $J$ of $I$ tends to $|J|/|I|$. The error tends to zero uniformly over all closed subintervals.
+
+For example, in base $3/2$ the [density theorem at two thirds](https://github.com/anotb/bernoulli-two-thirds) applies after rescaling. The remainder interval is $[0,2]$, so for a typical point the fraction of remainders in $[0,1/2]$ tends to one quarter.
 
 ## The argument
 
-Putting back the random tail turns the count on an interval into a difference of values of the distribution function. Differentiation gives its limit. Removing the first digit of that tail leaves only a possible periodic oscillation.
+Add back the random tail. The smoothed count becomes a difference of two values of the distribution function, so differentiation gives the limit. Remove the tail one digit at a time. At each step the only possible error is a periodic oscillation.
 
-The last few digits of the prefix act on this periodic function by averaging translations. The function factors through arbitrarily many of these averages. Positivity bounds every Fourier coefficient of the periodic factor by the same mean. A nonconstant mode would then require a nonvanishing product of absolute cosines. Doubling the frequency contradicts Fourier decay of the absolutely continuous component.
+Averaging over the last few digits bounds each Fourier coefficient of the oscillation by a product of cosines. If a nonconstant mode survived, doubling its frequency would contradict Fourier decay of the absolutely continuous part.
 
 | Part | Source |
 | --- | --- |
@@ -42,9 +48,11 @@ The last few digits of the prefix act on this periodic function by averaging tra
 | Distribution function and absolutely continuous component | [Distribution](Kempton/Distribution.lean), [Component](Kempton/Component.lean), [Modulus](Kempton/Modulus.lean) |
 | Positivity and uniform discrepancy | [Cylinders](Kempton/Cylinders.lean), [Positive](Kempton/Positive.lean), [Uniform](Kempton/Uniform.lean), [Equidistribution](Kempton/Equidistribution.lean) |
 
-## Reproduce the checks
+## Verification
 
-Use [elan](https://github.com/leanprover/elan) with the checked-in toolchain and manifest.
+[Palomar’s mechanical check](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48969681920) passed for [the proof commit](https://github.com/anotb/kempton-counting/tree/fe46f4171a59d3968ff45a56080448f3a5b48853). Both con-ron and nanoda accepted all four declarations.
+
+To reproduce the checks, install [elan](https://github.com/leanprover/elan) and run
 
 ~~~sh
 lake exe cache get
@@ -52,12 +60,12 @@ lake build Solution
 lake env lean Audit.lean
 ~~~
 
-The four placeholders in [Challenge.lean](Challenge.lean) state the independent targets for Comparator. The solution does not import that file. The audit checks the fixed-point equation and the word count with their definitions written out. It prints the assumptions of the main theorems and selected intermediate results.
+Comparator checks the proofs in [Solution.lean](Solution.lean) against the independent statements in [Challenge.lean](Challenge.lean). The [audit](Audit.lean) expands the fixed-point equation and the word count. The main results use only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Prior work and credits
 
-Kempton [credits the singular case to Silva](https://ems.press/content/serial-article-files/32101?nt=1#page=12). His 2016 paper proves counting and equidistribution results for almost every base between 1 and the square root of 2 and mentions progress announced by Bandt. Here the base can be any real number strictly between 1 and 2.
+Kempton [credits Silva with the singular case](https://ems.press/content/serial-article-files/32101?nt=1#page=12). His 2016 paper proves counting and equidistribution results for almost every base in $(1,\sqrt{2})$ and mentions progress announced by Bandt.
 
-Rahil Banthia initiated the investigation and requested formal verification. OpenAI Codex (GPT-6.3 Astra) developed the mathematical argument, wrote the Lean proof and drafted the paper. Separate model runs reviewed the argument and compared the formal statements with the original questions. [formalization.yaml](formalization.yaml) records the details.
+Rahil Banthia directed the research. OpenAI’s GPT in Codex developed the argument, wrote the Lean proof and drafted the paper. Anthropic’s Claude in Claude Code reviewed the argument and compared the paper with the Lean statements.
 
-The code and paper are distributed under [Apache-2.0](LICENSE).
+[Formalization details](formalization.yaml) · [Apache-2.0](LICENSE)
